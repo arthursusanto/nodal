@@ -1,0 +1,90 @@
+/* Foundry design tokens: warm near-black surfaces, hairlines, square corners.
+   Orange is reserved for the primary action, the selection and the selected
+   route; amber marks what is proposed, red what is blocked. No CSS animations
+   anywhere: every state must be reachable with OS reduced-motion enabled. */
+:root {
+  --page: #110e0a;
+  --panel: #17130e;
+  --panel-2: #1e1912;
+  --raise: #241d14;
+  --line: #2b241a;
+  --line-2: #3e3323;
+
+  --text: #ece4d6;
+  --text-2: #bdb19c;
+  --text-3: #8f8370;
+
+  --accent: #ff7a1a;
+  --on-accent: #17120d;
+  --amber: #ffc46b;
+  --ok: #7dd87d;
+  --warn: #ffb000;
+  --bad: #ff5d55;
+  --cold: #8fc3e8;
+  --sel: #2b1c0c;
+  --map: #0f0c08;
+
+  --ui: "Barlow Semi Condensed", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Panel widths; layout.ts overwrites both with the measured values it also
+     hands the map for its fit paddings. */
+  --lp: 600px;
+  --rp: 430px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font: 500 15px/1.35 var(--ui);
+  background: var(--page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+input,
+select {
+  /* Checkboxes and the history slider are browser-painted: hand them the
+     palette rather than leaving system blue in the interface. */
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
